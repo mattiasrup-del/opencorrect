@@ -1,0 +1,41 @@
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: vendor
+          key: engine-${{ runner.os }}-${{ hashFiles('engine/**', 'build-engine.sh') }}
+      - run: rustup target add aarch64-apple-darwin
+      - run: SIGN=- ./build.sh
+      - name: Self test
+        run: SLIPUP_DATA="$RUNNER_TEMP/slipup" build/Slipup.app/Contents/MacOS/Slipup --selftest
+      - run: ditto -c -k --keepParent build/Slipup.app Slipup.zip && shasum -a 256 Slipup.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Slipup
+          path: Slipup.zip
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Slipup
+      # a draft, so it can be checked before anyone sees it
+      - run: gh release create "$GITHUB_REF_NAME" Slipup.zip --draft --generate-notes --title "Slipup ${GITHUB_REF_NAME#v}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
