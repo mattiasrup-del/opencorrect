@@ -3,8 +3,8 @@ import SwiftUI
 
 enum Links {
     static let source = URL(string: "https://github.com/mattiasrup-del/slipup")!
-    /// Buy Me a Coffee page. The button and menu item stay hidden while this is nil.
-    static let coffee: URL? = nil
+    /// Buy Me a Coffee page. Set to nil in a fork to hide the button and menu item.
+    static let coffee = URL(string: "https://buymeacoffee.com/MRuprecht")
     static let accessibility = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!
     static var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev" }
 }

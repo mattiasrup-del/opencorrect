@@ -76,6 +76,11 @@ The app is Swift, in `app/`. The grammar engine is [Harper](https://github.com/A
 [small patch](engine/PATCHES.md), called through a thin Rust wrapper in `engine/src/lib.rs`. Slipup's own rules are in
 `app/Engine.swift` and `app/Punctuation.swift`.
 
+## Support
+
+Slipup is free, with nothing locked behind a payment. If it helps you, you can
+[buy me a coffee](https://buymeacoffee.com/MRuprecht).
+
 ## License
 
 [GPL-3.0](LICENSE). Harper is Apache 2.0. Licenses for everything bundled in the app are in
