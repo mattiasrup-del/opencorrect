@@ -116,7 +116,7 @@ haha hahaha hehe ok okay k kk np gg irl dm dms tmr tmrw rly srsly def prob probs
 
 final class Checker {
     static let shared = Checker()
-    let queue = DispatchQueue(label: "slipup.engine", qos: .userInitiated)
+    let queue = DispatchQueue(label: "opencorrect.engine", qos: .userInitiated)
     private var engine: OpaquePointer?
     private var cache: [String: [Slip]] = [:]
 
@@ -208,7 +208,8 @@ final class Checker {
         var out = s, seen = Set<String>()
         // agreement between the two goes first, then macOS, then Harper
         let both = guesses.filter(s.fixes.contains)
-        out.fixes = Array((both.prefix(1) + guesses.prefix(3) + s.fixes).filter { seen.insert($0).inserted }.prefix(4))
+        let ranked: [String] = Array(both.prefix(1)) + Array(guesses.prefix(3)) + s.fixes
+        out.fixes = Array(ranked.filter { seen.insert($0).inserted }.prefix(4))
         if let g = guesses.first, both.first != g { out.fixes.removeAll { $0 == g }; out.fixes.insert(g, at: 0) }
         // lookalike guesses where the rare word tends to win
         for (rare, usual) in ["defiantly": "definitely", "fiend": "friend"] where out.fixes.first == rare {

@@ -6,4 +6,4 @@
 - The curated dictionary is moved into the FST dictionary instead of cloned, so only one copy stays
   in memory. The app went from about 160 MB to 92 MB.
 
-Both spots are marked `Slipup patch`.
+Both spots are marked `OpenCorrect patch`.

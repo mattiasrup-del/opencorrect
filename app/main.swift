@@ -43,7 +43,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func updateIcon() {
         let trusted = AXIsProcessTrusted()
         let name = !trusted ? "exclamationmark.triangle" : Prefs.paused ? "pause.circle" : "pencil.and.scribble"
-        item.button?.image = NSImage(systemSymbolName: name, accessibilityDescription: "Slipup")
+        item.button?.image = NSImage(systemSymbolName: name, accessibilityDescription: "OpenCorrect")
         item.button?.imagePosition = .imageLeading
         let due = Store.shared.due().count
         item.button?.title = due > 0 && trusted ? " \(due)" : ""
@@ -72,13 +72,13 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         add("Settings…", #selector(settings))
         if Links.coffee != nil { add("Buy me a coffee", #selector(coffee)) }
         menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: "Quit Slipup", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: "Quit OpenCorrect", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
 
     @objc private func showWelcome() {
         if welcome == nil {
             let w = NSWindow(contentViewController: NSHostingController(rootView: WelcomeView { [weak self] in self?.welcome?.close() }))
-            w.styleMask = [.titled, .closable]; w.title = "Welcome to Slipup"; w.isReleasedWhenClosed = false; w.center()
+            w.styleMask = [.titled, .closable]; w.title = "Welcome to OpenCorrect"; w.isReleasedWhenClosed = false; w.center()
             welcome = w
         }
         NSApp.activate(ignoringOtherApps: true)
@@ -97,7 +97,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func open(_ tab: Int) {
         if window == nil {
             window = NSWindow(contentRect: .zero, styleMask: [.titled, .closable, .miniaturizable], backing: .buffered, defer: false)
-            window?.title = "Slipup"; window?.isReleasedWhenClosed = false
+            window?.title = "OpenCorrect"; window?.isReleasedWhenClosed = false
         }
         window?.contentView = NSHostingView(rootView: MainView(tab: tab))
         window?.setContentSize(NSSize(width: 540, height: 520))

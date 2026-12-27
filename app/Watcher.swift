@@ -48,7 +48,7 @@ func flip(_ r: CGRect) -> CGRect {
     return CGRect(x: r.minX, y: h - r.maxY, width: r.width, height: r.height)
 }
 
-let debugOn = ProcessInfo.processInfo.environment["SLIPUP_DEBUG"] != nil
+let debugOn = ProcessInfo.processInfo.environment["OPENCORRECT_DEBUG"] != nil
 func dbg(_ s: @autoclosure () -> String) { if debugOn { FileHandle.standardError.write((s() + "\n").data(using: .utf8)!) } }
 
 /// Watches whichever text field has focus, in any app.

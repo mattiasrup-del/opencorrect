@@ -18,12 +18,12 @@ jobs:
       - run: rustup target add aarch64-apple-darwin
       - run: SIGN=- ./build.sh
       - name: Self test
-        run: SLIPUP_DATA="$RUNNER_TEMP/slipup" build/Slipup.app/Contents/MacOS/Slipup --selftest
-      - run: ditto -c -k --keepParent build/Slipup.app Slipup.zip && shasum -a 256 Slipup.zip
+        run: OPENCORRECT_DATA="$RUNNER_TEMP/opencorrect" build/OpenCorrect.app/Contents/MacOS/OpenCorrect --selftest
+      - run: ditto -c -k --keepParent build/OpenCorrect.app OpenCorrect.zip && shasum -a 256 OpenCorrect.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: Slipup
-          path: Slipup.zip
+          name: OpenCorrect
+          path: OpenCorrect.zip
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build
@@ -33,9 +33,9 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: Slipup
+          name: OpenCorrect
       # a draft, so it can be checked before anyone sees it
-      - run: gh release create "$GITHUB_REF_NAME" Slipup.zip --draft --generate-notes --title "Slipup ${GITHUB_REF_NAME#v}"
+      - run: gh release create "$GITHUB_REF_NAME" OpenCorrect.zip --draft --generate-notes --title "OpenCorrect ${GITHUB_REF_NAME#v}"
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

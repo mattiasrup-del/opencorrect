@@ -27,7 +27,7 @@ const TRANSPOSITION_COST_ONE: bool = true;
 
 static DICT: LazyLock<Arc<FstDictionary>> =
     LazyLock::new(|| {
-        // Slipup patch: upstream clones MutableDictionary::curated(), whose static then keeps a
+        // OpenCorrect patch: upstream clones MutableDictionary::curated(), whose static then keeps a
         // second full copy of the dictionary alive for the life of the process.
         Arc::new(
             MutableDictionary::from_rune_files(
@@ -78,7 +78,7 @@ impl FstDictionary {
         }
 
         let mut mutable_dict = MutableDictionary::new();
-        mutable_dict.extend_words(words);  // Slipup patch: move, don't clone
+        mutable_dict.extend_words(words);  // OpenCorrect patch: move, don't clone
 
         let fst_bytes = builder.into_inner().unwrap();
         let word_map = FstMap::new(fst_bytes).expect("Unable to build FST map.");

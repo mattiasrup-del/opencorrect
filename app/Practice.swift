@@ -273,7 +273,7 @@ struct PracticeTab: View {
                 Spacer()
             } else {
                 Text("Just write like normal").font(.system(size: 22, weight: .bold))
-                Text("Slipup is watching for patterns. Once you make the same mistake twice, it shows up here as practice."
+                Text("OpenCorrect is watching for patterns. Once you make the same mistake twice, it shows up here as practice."
                      + (all.isEmpty ? "" : " So far: \(all.count) one-off slip\(all.count == 1 ? "" : "s").")).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 Spacer()
             }
@@ -399,14 +399,14 @@ struct SettingsTab: View {
                     section("Your dictionary and rules you turned off") { chips(store.ignored.sorted()) { store.unignore($0) } }
                 }
                 section("Your data") {
-                    Text("Everything stays in one file on this Mac. Slipup never connects to the internet.").font(.system(size: 12)).foregroundStyle(.secondary)
+                    Text("Everything stays in one file on this Mac. OpenCorrect never connects to the internet.").font(.system(size: 12)).foregroundStyle(.secondary)
                     HStack {
                         Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([store.dir.appendingPathComponent("slips.db")]) }
                         Button("Erase everything…") { confirmErase = true }
                     }
                 }
                 section("About") {
-                    Text("Slipup \(Links.version) is free and open source (GPL-3.0). Its grammar engine is Harper.").font(.system(size: 12)).foregroundStyle(.secondary)
+                    Text("OpenCorrect \(Links.version) is free and open source (GPL-3.0). Its grammar engine is Harper.").font(.system(size: 12)).foregroundStyle(.secondary)
                     HStack {
                         if let coffee = Links.coffee { Button("Buy me a coffee") { NSWorkspace.shared.open(coffee) } }
                         Button("Source code") { NSWorkspace.shared.open(Links.source) }

@@ -24,8 +24,8 @@ final class Store: ObservableObject {
     @Published var revision = 0
 
     init() {
-        if let p = ProcessInfo.processInfo.environment["SLIPUP_DATA"] { dir = URL(fileURLWithPath: p) }
-        else { dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Slipup") }
+        if let p = ProcessInfo.processInfo.environment["OPENCORRECT_DATA"] { dir = URL(fileURLWithPath: p) }
+        else { dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("OpenCorrect") }
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
         sqlite3_open(dir.appendingPathComponent("slips.db").path, &db)
         run("PRAGMA journal_mode=WAL"); run("PRAGMA synchronous=NORMAL")
@@ -184,7 +184,7 @@ final class Store: ObservableObject {
 }
 
 enum Prefs {
-    static let d = ProcessInfo.processInfo.environment["SLIPUP_DATA"] != nil ? UserDefaults(suiteName: "local.slipup.test")! : UserDefaults.standard
+    static let d = ProcessInfo.processInfo.environment["OPENCORRECT_DATA"] != nil ? UserDefaults(suiteName: "io.github.mattiasrup-del.opencorrect.test")! : UserDefaults.standard
     static func on(_ g: CheckGroup) -> Bool { d.object(forKey: "group." + g.rawValue) as? Bool ?? g.defaultOn }
     static func set(_ g: CheckGroup, _ v: Bool) { d.set(v, forKey: "group." + g.rawValue) }
     static var paused: Bool { get { d.bool(forKey: "paused") } set { d.set(newValue, forKey: "paused") } }

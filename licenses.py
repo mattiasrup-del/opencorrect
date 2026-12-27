@@ -14,14 +14,14 @@ while todo:  # normal dependencies only: build and test tools don't end up in th
     seen.add(i)
     todo += [d["pkg"] for d in nodes[i]["deps"] if any(k["kind"] is None for k in d["dep_kinds"])]
 
-out = ["Slipup includes the open source packages below.\n"]
+out = ["OpenCorrect includes the open source packages below.\n"]
 missing = []
 for p in sorted((p for p in meta["packages"] if p["id"] in seen and p["name"] != "slipcore"), key=lambda p: p["name"]):
     folder = pathlib.Path(p["manifest_path"]).parent
     files = sorted(f for f in folder.iterdir() if f.is_file() and f.name.upper().startswith(("LICENSE", "LICENCE", "COPYING", "NOTICE", "UNLICENSE")))
     out.append("=" * 78 + f"\n{p['name']} {p['version']}  ({p['license']})\n{p['repository'] or ''}")
     if p["name"] == "harper-core":
-        out.append("Modified for Slipup: see engine/PATCHES.md in the Slipup source.")
+        out.append("Modified for OpenCorrect: see engine/PATCHES.md in the OpenCorrect source.")
     if not files:
         missing.append(f"{p['name']} ({p['license']})")
     out += [f.read_text(errors="replace").strip() for f in files]

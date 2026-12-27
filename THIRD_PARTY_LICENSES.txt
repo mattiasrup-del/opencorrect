@@ -1,4 +1,4 @@
-Slipup includes the open source packages below.
+OpenCorrect includes the open source packages below.
 
 
 ==============================================================================
@@ -25977,7 +25977,7 @@ https://github.com/automattic/harper
 harper-core 3.2.0  (Apache-2.0)
 https://github.com/automattic/harper
 
-Modified for Slipup: see engine/PATCHES.md in the Slipup source.
+Modified for OpenCorrect: see engine/PATCHES.md in the OpenCorrect source.
 
 Apache License
                            Version 2.0, January 2004

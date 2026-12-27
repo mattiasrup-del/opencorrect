@@ -4,10 +4,10 @@ import SwiftUI
 private var failures = 0
 private func expect(_ ok: Bool, _ what: String) { print(ok ? "  ok   " : "  FAIL ", what); if !ok { failures += 1 } }
 
-/// Run with SLIPUP_DATA pointing at a throwaway folder.
+/// Run with OPENCORRECT_DATA pointing at a throwaway folder.
 func selfTest() {
     setvbuf(stdout, nil, _IONBF, 0)
-    guard ProcessInfo.processInfo.environment["SLIPUP_DATA"] != nil else { print("set SLIPUP_DATA to a temp folder first"); exit(2) }
+    guard ProcessInfo.processInfo.environment["OPENCORRECT_DATA"] != nil else { print("set OPENCORRECT_DATA to a temp folder first"); exit(2) }
     let c = Checker.shared, store = Store.shared
     store.eraseAll()
     func found(_ t: String) -> [String] { c.blocking(t).filter { Prefs.on($0.group) }.map { $0.wrong + ">" + ($0.fixes.first ?? "") } }
@@ -145,7 +145,7 @@ func selfTest() {
 
 func snapshots(_ dir: String) {
     _ = NSApplication.shared
-    guard ProcessInfo.processInfo.environment["SLIPUP_DATA"] != nil else { print("set SLIPUP_DATA"); exit(2) }
+    guard ProcessInfo.processInfo.environment["OPENCORRECT_DATA"] != nil else { print("set OPENCORRECT_DATA"); exit(2) }
     let store = Store.shared, now = Date().timeIntervalSince1970
     store.eraseAll()
     let sample = ["I ate a apple before practice", "I ate a orange too", "I definately think we can win", "their going to be late", "that was better then last week", "i recieved the form today", "I should of studied more",

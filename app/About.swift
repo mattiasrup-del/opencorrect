@@ -2,7 +2,7 @@ import ApplicationServices
 import SwiftUI
 
 enum Links {
-    static let source = URL(string: "https://github.com/mattiasrup-del/slipup")!
+    static let source = URL(string: "https://github.com/mattiasrup-del/opencorrect")!
     /// Buy Me a Coffee page. Set to nil in a fork to hide the button and menu item.
     static let coffee = URL(string: "https://buymeacoffee.com/MRuprecht")
     static let accessibility = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!
@@ -17,23 +17,23 @@ struct WelcomeView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Image(systemName: trusted ? "checkmark.circle.fill" : "pencil.and.scribble").font(.system(size: 34)).foregroundStyle(Color.accentColor)
-            Text(trusted ? "You're all set" : "Slipup needs Accessibility access").font(.system(size: 22, weight: .semibold))
+            Text(trusted ? "You're all set" : "OpenCorrect needs Accessibility access").font(.system(size: 22, weight: .semibold))
             if trusted {
-                Text("Start typing in any app. Mistakes get underlined, and the ones you repeat turn into practice. Slipup lives in the menu bar.")
+                Text("Start typing in any app. Mistakes get underlined, and the ones you repeat turn into practice. OpenCorrect lives in the menu bar.")
                 Button("Done", action: done).keyboardShortcut(.defaultAction)
             } else {
-                Text("That's how macOS lets an app read the text box you're typing in and put a fix into it. It's a powerful permission, so here is what Slipup does with it:")
+                Text("That's how macOS lets an app read the text box you're typing in and put a fix into it. It's a powerful permission, so here is what OpenCorrect does with it:")
                 VStack(alignment: .leading, spacing: 8) {
-                    point("lock", "Your writing is checked on this Mac. Slipup never connects to the internet.")
+                    point("lock", "Your writing is checked on this Mac. OpenCorrect never connects to the internet.")
                     point("eye.slash", "It skips password fields and search boxes, and stays out of terminals, code editors and password managers it knows.")
                     point("internaldrive", "It saves your mistakes and the sentence around them in one file on this Mac. You can turn the sentences off or erase it all in Settings.")
                 }
                 Button("Turn on Accessibility access") {
-                    // the prompt is also what adds Slipup to the list in System Settings
+                    // the prompt is also what adds OpenCorrect to the list in System Settings
                     AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary)
                     NSWorkspace.shared.open(Links.accessibility)
                 }.keyboardShortcut(.defaultAction)
-                Text("Already on, but still seeing this after an update? Select Slipup in that list, remove it with the minus button, then click the button above again.")
+                Text("Already on, but still seeing this after an update? Select OpenCorrect in that list, remove it with the minus button, then click the button above again.")
                     .font(.system(size: 11)).foregroundStyle(.secondary)
             }
         }
